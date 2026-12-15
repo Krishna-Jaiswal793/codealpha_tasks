@@ -1,1 +1,121 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeAlpha Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="calculator-container">
+
+        <!-- BODMAS Information -->
+        <p class="bodmas-note">
+            Calculator follows BODMAS
+        </p>
+
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+
+            <div class="brand">
+                <h1>CALC</h1>
+                <p>Simple Arithmetic</p>
+            </div>
+
+            <button
+                type="button"
+                id="theme-toggle"
+                class="theme-toggle"
+                aria-label="Enable dark mode"
+                aria-pressed="false">
+
+                Dark Mode
+            </button>
+
+        </header>
+
+
+        <!-- Calculator Display -->
+        <section class="calculator-display"
+                 aria-label="Calculator display">
+
+            <p id="expression" class="expression" aria-live="polite">
+                Enter an expression
+            </p>
+
+            <output id="display" class="display" aria-live="polite">
+                0
+            </output>
+
+        </section>
+
+
+        <!-- Six Bracket Buttons -->
+        <section class="bracket-keypad"
+                 aria-label="Parentheses and bracket buttons">
+
+            <button type="button" class="bracket-key" data-symbol="(">(</button>
+            <button type="button" class="bracket-key" data-symbol=")">)</button>
+
+            <button type="button" class="bracket-key" data-symbol="{">{</button>
+            <button type="button" class="bracket-key" data-symbol="}">}</button>
+
+            <button type="button" class="bracket-key" data-symbol="[">[</button>
+            <button type="button" class="bracket-key" data-symbol="]">]</button>
+
+        </section>
+
+
+        <!-- Calculator Keypad -->
+        <section class="calculator-keypad"
+                 aria-label="Calculator buttons">
+
+            <!-- First Row -->
+            <button type="button" class="function-key" data-action="clear">AC</button>
+            <button type="button" class="function-key" data-action="delete">DEL</button>
+            <button type="button" class="function-key" data-action="percentage">%</button>
+            <button type="button" class="operator-key" data-operator="/">÷</button>
+
+            <!-- Second Row -->
+            <button type="button" class="number-key" data-number="7">7</button>
+            <button type="button" class="number-key" data-number="8">8</button>
+            <button type="button" class="number-key" data-number="9">9</button>
+            <button type="button" class="operator-key" data-operator="*">×</button>
+
+            <!-- Third Row -->
+            <button type="button" class="number-key" data-number="4">4</button>
+            <button type="button" class="number-key" data-number="5">5</button>
+            <button type="button" class="number-key" data-number="6">6</button>
+            <button type="button" class="operator-key" data-operator="-">−</button>
+
+            <!-- Fourth Row -->
+            <button type="button" class="number-key" data-number="1">1</button>
+            <button type="button" class="number-key" data-number="2">2</button>
+            <button type="button" class="number-key" data-number="3">3</button>
+            <button type="button" class="operator-key" data-operator="+">+</button>
+
+            <!-- Fifth Row -->
+            <button type="button" class="function-key" data-action="sign">+/−</button>
+            <button type="button" class="number-key zero-key" data-number="0">0</button>
+            <button type="button" class="number-key" data-action="decimal">.</button>
+            <button type="button" class="equals-key" data-action="calculate">=</button>
+
+        </section>
+
+
+        <!-- Calculator Footer -->
+        <footer class="calculator-footer">
+            <p>CodeAlpha Internship Project</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

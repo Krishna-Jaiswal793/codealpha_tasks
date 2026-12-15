@@ -1,0 +1,396 @@
+
+/* ==========================================
+   1. THEME COLOURS
+========================================== */
+
+:root {
+    color-scheme: light;
+
+    --background: #eef1f6;
+    --calculator: #ffffff;
+    --display: #f4f6fa;
+
+    --text: #202636;
+    --muted: #7b8496;
+
+    --number-button: #f0f2f7;
+    --function-button: #dfe4ee;
+
+    --operator-button: #dce8ff;
+    --operator-text: #2864c5;
+
+    --bracket-button: #e7edf8;
+    --bracket-text: #315b9d;
+
+    --equals-button: #2864c5;
+    --equals-text: #ffffff;
+
+    --border: #e5e9f0;
+    --shadow: 0 12px 35px rgba(30, 45, 75, 0.10);
+}
+
+
+/* DARK THEME */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #111318;
+    --calculator: #1b1e27;
+    --display: #242833;
+
+    --text: #f0f2f8;
+    --muted: #9299aa;
+
+    --number-button: #292e3a;
+    --function-button: #383e4c;
+
+    --operator-button: #343b52;
+    --operator-text: #91b8ff;
+
+    --bracket-button: #30394b;
+    --bracket-text: #a9c4ff;
+
+    --equals-button: #668dff;
+    --equals-text: #ffffff;
+
+    --border: #303541;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.30);
+}
+
+
+/* ==========================================
+   2. GLOBAL STYLING
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+    transition: background 0.3s, color 0.3s;
+}
+
+
+/* ==========================================
+   3. CALCULATOR CONTAINER
+========================================== */
+
+.calculator-container {
+    width: 100%;
+    max-width: 370px;
+
+    padding: 17px;
+
+    background: var(--calculator);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+
+    transition: background 0.3s, border 0.3s;
+}
+
+
+/* ==========================================
+   4. BODMAS NOTE
+========================================== */
+
+.bodmas-note {
+    text-align: center;
+
+    padding: 7px 8px;
+    margin-bottom: 12px;
+
+    background: var(--display);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* ==========================================
+   5. HEADER
+========================================== */
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 13px;
+}
+
+.brand h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.theme-toggle {
+    padding: 8px 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    background: var(--number-button);
+    color: var(--text);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   6. CALCULATOR DISPLAY
+========================================== */
+
+.calculator-display {
+    min-height: 82px;
+
+    padding: 11px;
+    margin-bottom: 11px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    gap: 6px;
+
+    background: var(--display);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+.expression {
+    width: 100%;
+    min-height: 15px;
+
+    font-size: 12px;
+    color: var(--muted);
+
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.display {
+    width: 100%;
+
+    font-size: 30px;
+    font-weight: bold;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   7. BRACKET BUTTONS
+========================================== */
+
+.bracket-keypad {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 6px;
+
+    margin-bottom: 9px;
+}
+
+.bracket-key {
+    height: 35px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--bracket-button);
+    color: var(--bracket-text);
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.bracket-key:hover {
+    filter: brightness(0.93);
+    transform: translateY(-2px);
+}
+
+.bracket-key:active {
+    transform: scale(0.94);
+}
+
+
+/* ==========================================
+   8. CALCULATOR BUTTON GRID
+========================================== */
+
+.calculator-keypad {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 8px;
+}
+
+
+/* ==========================================
+   9. GENERAL BUTTON DESIGN
+========================================== */
+
+.calculator-keypad button {
+    min-width: 0;
+    height: 48px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s,
+        background 0.2s,
+        filter 0.2s;
+}
+
+.calculator-keypad button:hover {
+    filter: brightness(0.94);
+    transform: translateY(-2px);
+}
+
+.calculator-keypad button:active {
+    transform: scale(0.94);
+}
+
+
+/* Keyboard focus */
+
+.calculator-keypad button:focus-visible,
+.bracket-key:focus-visible,
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--operator-text);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   10. INDIVIDUAL BUTTON TYPES
+========================================== */
+
+.number-key {
+    background: var(--number-button);
+    color: var(--text);
+}
+
+.function-key {
+    background: var(--function-button);
+    color: var(--text);
+}
+
+.operator-key {
+    background: var(--operator-button);
+    color: var(--operator-text);
+}
+
+.equals-key {
+    background: var(--equals-button);
+    color: var(--equals-text);
+
+    font-size: 21px !important;
+}
+
+
+/* ==========================================
+   11. FOOTER
+========================================== */
+
+.calculator-footer {
+    margin-top: 11px;
+
+    text-align: center;
+
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   12. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 420px) {
+
+    .calculator-container {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .calculator-keypad {
+        gap: 7px;
+    }
+
+    .calculator-keypad button {
+        height: 45px;
+        font-size: 16px;
+    }
+
+    .bracket-keypad {
+        gap: 5px;
+    }
+
+    .bracket-key {
+        height: 34px;
+    }
+
+    .display {
+        font-size: 27px;
+    }
+
+}
