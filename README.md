@@ -49,7 +49,6 @@ A personal portfolio website showcasing my background, technical skills, project
 ## Running the Projects Locally
 1. Download or clone this repository.
 2. Open its `index.html` file in a web browser.
-3. 
 These projects demonstrate practical frontend development using HTML, CSS and JavaScript, with an emphasis on interface design, functionality and usability.
 
 **Submitted as part of the CodeAlpha Frontend Development Internship.**
